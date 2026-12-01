@@ -1,1 +1,73 @@
-{"info":{"name":"Semana6_LoginSesion","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},"item":[{"name":"CSRF","request":{"method":"GET","url":"http://localhost:5286/api/auth/csrf"}},{"name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"usuario\":\"admin\",\"password\":\"ClaveSegura123!\"}"},"url":"http://localhost:5286/api/auth/login"}},{"name":"Session","request":{"method":"GET","url":"http://localhost:5286/api/auth/session"}},{"name":"Logout","request":{"method":"POST","url":"http://localhost:5286/api/auth/logout"}}]}
+{
+  "info": {
+    "name": "Semana6_LoginSesion - Auth y Validacion de Sesion",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Obtener Token CSRF",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5286/api/auth/csrf",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5286",
+          "path": ["api", "auth", "csrf"]
+        }
+      }
+    },
+    {
+      "name": "2. Login Valido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"admin\",\n  \"password\": \"ClaveSegura123!\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5286/api/auth/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5286",
+          "path": ["api", "auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "3. Validar Sesion en Backend",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5286/api/auth/session",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5286",
+          "path": ["api", "auth", "session"]
+        }
+      }
+    },
+    {
+      "name": "4. Logout",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5286/api/auth/logout",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5286",
+          "path": ["api", "auth", "logout"]
+        }
+      }
+    }
+  ]
+}

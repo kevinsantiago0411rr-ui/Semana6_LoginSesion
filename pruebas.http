@@ -1,21 +1,27 @@
 @baseUrl = http://localhost:5286
 
-### 1. CSRF
+### 1. Obtener token CSRF / XSRF
 GET {{baseUrl}}/api/auth/csrf
 Accept: application/json
 
-### 2. Sesion sin autenticar (401)
+### 2. Validar sesion sin autenticar (espera 401)
 GET {{baseUrl}}/api/auth/session
 Accept: application/json
 
-### 3. Credenciales invalidas (401)
+### 3. Login con credenciales invalidas (espera 401)
 POST {{baseUrl}}/api/auth/login
 Content-Type: application/json
 
-{"usuario":"admin","password":"Incorrecta123!"}
+{
+  "usuario": "admin",
+  "password": "Incorrecta123!"
+}
 
-### 4. Datos vacios (400)
+### 4. Login con datos vacios (espera 400)
 POST {{baseUrl}}/api/auth/login
 Content-Type: application/json
 
-{"usuario":"","password":""}
+{
+  "usuario": "",
+  "password": ""
+}
