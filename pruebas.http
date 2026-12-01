@@ -1,0 +1,21 @@
+@baseUrl = http://localhost:5286
+
+### 1. CSRF
+GET {{baseUrl}}/api/auth/csrf
+Accept: application/json
+
+### 2. Sesion sin autenticar (401)
+GET {{baseUrl}}/api/auth/session
+Accept: application/json
+
+### 3. Credenciales invalidas (401)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{"usuario":"admin","password":"Incorrecta123!"}
+
+### 4. Datos vacios (400)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{"usuario":"","password":""}
