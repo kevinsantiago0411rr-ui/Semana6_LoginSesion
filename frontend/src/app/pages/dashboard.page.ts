@@ -40,17 +40,18 @@ import { AuthService } from '../services/auth.service';
       display: grid;
       place-items: center;
       padding: 1.5rem;
-      background: #0f172a;
+      background: linear-gradient(135deg, #0d47a1 0%, #0288d1 50%, #38bdf8 100%);
       color: #f8fafc;
       font-family: system-ui, -apple-system, sans-serif;
     }
     .dash-card {
       width: 100%;
       max-width: 460px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 14px;
       padding: 2rem;
+      box-shadow: 0 20px 45px rgba(3, 37, 76, 0.45);
     }
     h1 {
       margin: 0 0 0.75rem;
@@ -61,7 +62,7 @@ import { AuthService } from '../services/auth.service';
     }
     .status-box {
       background: #0f172a;
-      border: 1px solid #334155;
+      border: 1px solid #38bdf8;
       padding: 0.75rem;
       border-radius: 8px;
       margin: 0 0 1.5rem;
@@ -81,7 +82,7 @@ import { AuthService } from '../services/auth.service';
       cursor: pointer;
     }
     .btn-secondary {
-      background: #0284c7;
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
       color: #ffffff;
     }
     .btn-danger {
@@ -108,10 +109,12 @@ export class DashboardPage implements OnInit {
 
   revalidarSesion(): void {
     this.usuarioStorage.set(this.authService.getStoredUsername());
+    this.estadoBackend.set('Validando con backend (.NET)...');
     this.authService.validateSessionFromBackend().subscribe((valida) => {
       this.usuarioStorage.set(this.authService.getStoredUsername());
+      const hora = new Date().toLocaleTimeString();
       if (valida) {
-        this.estadoBackend.set('Sesión válida en backend (.NET)');
+        this.estadoBackend.set(`Sesión válida en backend (.NET) — verificado a las ${hora}`);
       } else {
         this.estadoBackend.set('Sesión inválida o expirada');
         this.router.navigate(['/login']);
