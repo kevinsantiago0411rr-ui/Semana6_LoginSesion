@@ -206,7 +206,9 @@ export class LoginPage implements OnInit {
     this.cargando.set(true);
     this.errorMensaje.set(null);
 
-    this.authService.login(this.loginForm.getRawValue()).subscribe({
+    const { usuario, password } = this.loginForm.getRawValue();
+
+    this.authService.login(usuario, password).subscribe({
       next: () => {
         this.cargando.set(false);
         this.router.navigate(['/dashboard']);
